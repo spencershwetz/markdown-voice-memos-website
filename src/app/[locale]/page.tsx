@@ -16,6 +16,8 @@ type LocalePageProps = {
   params: Promise<{ locale: string }>;
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales
     .filter((locale) => locale !== "en-US")

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { track } from "@vercel/analytics";
 import type { AnchorHTMLAttributes } from "react";
 import { appStoreUrl, getBadgeAsset, type Locale } from "./siteContent";
 
@@ -33,11 +32,6 @@ export function AppStoreLink({
     <a
       {...props}
       onClick={(event) => {
-        track("App Store Click", {
-          location,
-          app_name: "Markdown Voice Memos",
-          outbound_url: appStoreUrl,
-        });
         window.gtag?.("event", "app_store_click", {
           location,
           app_name: "Markdown Voice Memos",

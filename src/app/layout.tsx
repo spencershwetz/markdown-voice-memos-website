@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { headers } from "next/headers";
-import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { Analytics } from "./analytics";
 import "./globals.css";
 import {
@@ -73,20 +71,28 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+const languageRedirect = `(() => {
+  const url = new URL(window.location.href);
+  const locale = url.searchParams.get("language");
+  if (!["ar-SA", "ca", "cs", "da", "de-DE", "el", "en-US", "es-ES", "es-MX", "fi", "fr-CA", "fr-FR", "he", "hi", "hr", "hu", "id", "it", "ja", "ko", "ms", "nl-NL", "no", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sv", "th", "tr", "uk", "vi", "zh-Hans", "zh-Hant"].includes(locale)) return;
+  const path = locale === "en-US" ? "/" : "/" + locale;
+  if (url.pathname === path) return;
+  url.pathname = path;
+  url.searchParams.delete("language");
+  window.location.replace(url);
+})();`;
+
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const headerList = await headers();
-  const lang = headerList.get("x-html-lang") ?? "en";
-  const dir = headerList.get("x-html-dir");
 
   return (
-    <html lang={lang} dir={dir ?? undefined} className={geistSans.variable}>
+    <html suppressHydrationWarning lang="en-US" dir="ltr" className={geistSans.variable}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: languageRedirect }} />
         {children}
-        <VercelAnalytics />
         <Analytics />
       </body>
     </html>
